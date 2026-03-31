@@ -1,0 +1,81 @@
+#main-header {
+    background-color: lightgreen;
+    display: flex;
+    align-items: center;       
+    justify-content: space-between; 
+    padding: 10px 30px;
+    margin: 20px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    position: relative;        
+    height: 70px;              
+}
+
+.logo {
+    height: 70px;              
+    width: auto;
+    z-index: 2;                
+}
+
+.welcome-text {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 28px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;                 
+    z-index: 2;
+}
+
+.nav-links a {
+    text-decoration: none;     
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Adds space between the icon and the text */
+}
+
+.about_us {
+    background-color: lightblue;
+    color: black;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Fixed: Added the dot for class selector */
+.intro-text {
+    font-size: 30px;        
+    line-height: 1.6;   
+    max-width: 800px;   
+    margin: 0 auto;     
+    color: #2c3e50;
+    font-weight: normal; 
+}
+
+.skill-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 20px;
+    display: inline-block;
+    width: 250px;
+    border-bottom: 4px solid green;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    vertical-align: top;
+}
+
+/* Icon styling inside cards */
+.skill-card i {
+    font-size: 45px;
+    color: green;
+    margin-bottom: 15px;
+    display: block;
+}

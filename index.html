@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSeed | Nurture Your Potential</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="SkillSeed provides peer-to-peer mentorship opportunities to help you nurture your potential and grow professionally.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Navigation -->
+        <nav id="navbar">
+            <div class="logo">
+                 <img src="logo.jpg" alt="SkillSeed Logo" onerror="this.src='https://via.placeholder.com/40x40?text=S'" />
+                 <span>SkillSeed</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-target="home" class="nav-item active">Home</a></li>
+                <li><a href="#" data-target="categories" class="nav-item">Departments</a></li>
+                <li><a href="#" data-target="contact" class="nav-item">Contact</a></li>
+                <!-- Login/Dashboard toggled via JS -->
+                <li><a href="#" data-target="login" class="nav-item login-btn" id="nav-auth-btn">Login</a></li>
+            </ul>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <h1>Peer-to-Peer</h1>
+                <h1 class="highlight">Mentorship</h1>
+                <p>Plant the seed for your future. Connect with experts, learn collaboratively, and nurture your potential through shared knowledge and guided growth.</p>
+                <button class="cta-button primary mt-4" onclick="navTo('categories')">Explore Departments</button>
+            </div>
+
+            <!-- How It Works Section -->
+            <div class="container text-center mt-4">
+                <h2 class="section-title">How SkillSeed Works</h2>
+                <div class="grid cards-container">
+                    <div class="glass-card">
+                        <div class="card-icon">🌱</div>
+                        <h3>1. Plant Your Seed</h3>
+                        <p class="mt-4">Sign up, choose your department of interest, and set your learning goals to begin your mentorship journey.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon">🤝</div>
+                        <h3>2. Connect & Learn</h3>
+                        <p class="mt-4">Match with experienced peers or mentors, collaborate on projects, and engage in real-world problem solving.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon">🌳</div>
+                        <h3>3. Grow Your Skills</h3>
+                        <p class="mt-4">Earn XP points by completing sessions, track your progress on the dashboard, and watch your mentorship plant blossom.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="page-section hidden">
+            <div class="container text-center">
+                <h2 class="section-title">Available Departments</h2>
+                <div class="grid cards-container">
+                    <div class="glass-card">
+                        <div class="card-icon">💻</div>
+                        <h3>Software</h3>
+                        <p>From foundations to complex system architecture. Learn to build scalable applications.</p>
+                        <button class="cta-button secondary mt-4" onclick="showSubCategories('software')">Join Mentorship</button>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon">🎨</div>
+                        <h3>UI/UX Design</h3>
+                        <p>Master user research, wireframing, and visual storytelling for digital products.</p>
+                        <button class="cta-button secondary mt-4" onclick="showSubCategories('uiux')">Join Mentorship</button>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon">📈</div>
+                        <h3>Marketing</h3>
+                        <p>Grow brands with data-driven strategies, SEO optimization, and content growth.</p>
+                        <button class="cta-button secondary mt-4" onclick="showSubCategories('marketing')">Join Mentorship</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sub-Categories Section -->
+        <section id="sub-categories" class="page-section hidden">
+            <div class="container text-center">
+                <button class="cta-button outline mb-4" onclick="navTo('categories')">&larr; Back to Departments</button>
+                <h2 class="section-title" id="subcat-title">Departments</h2>
+                <div class="grid cards-container" id="subcat-container">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page-section hidden">
+            <div class="container text-center">
+                <h2 class="section-title">Get in Touch</h2>
+                <form id="contact-form" class="glass-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required />
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required />
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button primary block">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login" class="page-section hidden">
+            <div class="container text-center">
+                <div class="auth-box glass-form">
+                    <h2 class="section-title">Welcome Back</h2>
+                    <p>Continue your growth journey.</p>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <input type="email" id="email-input" placeholder="Email Address" required />
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="password-input" placeholder="Password" required />
+                        </div>
+                        <button type="submit" class="cta-button primary block">Sign In</button>
+                    </form>
+                    
+                    <div class="divider"><span>OR</span></div>
+                    
+                    <button class="cta-button google-btn block" onclick="handleGoogleLogin()">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+                        Sign In with Google
+                    </button>
+                    
+                    <p class="mt-4"><small>Don't have an account? <a href="#" onclick="alert('Demo: Auto account creation on Social Login!')">Sign up</a></small></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard (Protected) -->
+        <section id="dashboard" class="page-section hidden">
+            <div class="container">
+                <div class="dashboard-header flex-between mb-4">
+                    <h2 class="section-title">Your Growth Dashboard</h2>
+                    <button class="cta-button primary outline" onclick="logout()">Logout</button>
+                </div>
+                
+                <div class="grid dash-grid">
+                    <div class="glass-card user-stats">
+                        <h3>Progress Overview</h3>
+                        <p class="mt-4">Points Earned: <strong id="user-points" class="highlight">0</strong> XP</p>
+                        <p>Status: <strong id="user-rank">Seedling</strong></p>
+                        <button class="cta-button primary mt-4 block" onclick="earnPoints()">📖 Simulate Learning Session (+50 XP)</button>
+                        <button class="cta-button secondary mt-4 block" onclick="resetPoints()">Reset Points</button>
+                    </div>
+                    
+                    <div class="glass-card plant-container text-center">
+                        <h3>Your Mentorship Plant</h3>
+                        <div class="plant-visual" id="plant-visual">
+                            <!-- Visual stage dynamically added here -->
+                        </div>
+                        <p id="plant-message" class="mt-4">Keep learning to grow your plant!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+
+    <!-- SeedBot Chat Widget -->
+    <div id="seedbot-widget">
+        <button id="seedbot-toggle" onclick="toggleSeedbot()">🌱</button>
+        <div id="seedbot-chat" class="hidden glass-form">
+            <div class="chat-header flex-between mb-4">
+                <h3>SeedBot</h3>
+                <button class="close-btn" onclick="toggleSeedbot()">&times;</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot"><p>Hi! I'm SeedBot. How can I help you grow today?</p></div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleChatPress(event)" />
+                <button class="send-btn" onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>    <script type="module" src="app.js"></script>
+</body>
+</html>
