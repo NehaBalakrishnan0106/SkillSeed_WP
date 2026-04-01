@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SkillSeed</title>
+    <meta name="description" content="Get in touch with the SkillSeed team for mentorship inquiries and support.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Navigation -->
+        <nav id="navbar">
+            <div class="logo">
+                 <img src="logo.jpg" alt="SkillSeed Logo" onerror="this.src='https://via.placeholder.com/40x40?text=S'" />
+                 <span><a href="index.html" style="color:inherit;text-decoration:none;">SkillSeed</a></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-item" id="nav-home">Home</a></li>
+                <li><a href="department.html" class="nav-item" id="nav-dept">Departments</a></li>
+                <li><a href="contact.html" class="nav-item" id="nav-contact">Contact</a></li>
+                <li><a href="login.html" class="nav-item login-btn" id="nav-auth-btn">Login</a></li>
+            </ul>
+        </nav>
+
+        <section id="contact" class="page-section active">
+            <div class="container text-center">
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="mb-4">Have questions about our mentorship programs? Our team is here to help you grow.</p>
+                <form id="contact-form" class="glass-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required />
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required />
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button primary block">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- SeedBot Chat Widget -->
+    <div id="seedbot-widget">
+        <button id="seedbot-toggle" onclick="toggleSeedbot()">🌱</button>
+        <div id="seedbot-chat" class="hidden glass-form">
+            <div class="chat-header flex-between mb-4">
+                <h3>SeedBot</h3>
+                <button class="close-btn" onclick="toggleSeedbot()">&times;</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot"><p>Hi! I'm SeedBot. How can I help you grow today?</p></div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleChatPress(event)" />
+                <button class="send-btn" onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>    
+    <script type="module" src="app.js"></script>
+</body>
+</html>

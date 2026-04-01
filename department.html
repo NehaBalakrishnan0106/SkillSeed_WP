@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments | SkillSeed</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Explore mentoring departments in Software, UI/UX, and Marketing.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Navigation -->
+        <nav id="navbar">
+            <div class="logo">
+                 <img src="logo.jpg" alt="SkillSeed Logo" onerror="this.src='https://via.placeholder.com/40x40?text=S'" />
+                 <span><a href="index.html" style="color:inherit;text-decoration:none;">SkillSeed</a></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-item" id="nav-home">Home</a></li>
+                <li><a href="department.html" class="nav-item" id="nav-dept">Departments</a></li>
+                <li><a href="contact.html" class="nav-item" id="nav-contact">Contact</a></li>
+                <li><a href="login.html" class="nav-item login-btn" id="nav-auth-btn">Login</a></li>
+            </ul>
+        </nav>
+
+        <section id="departments" class="page-section active">
+            <div class="container text-center">
+                <h2 class="section-title">Our Mentorship Divisions</h2>
+                <p class="mb-4 text-center" style="max-width:800px; margin: 0 auto 3rem; color: #94a3b8; line-height: 1.6;">
+                    SkillSeed provides comprehensive peer-to-peer tracks. Whether you're building logic in software, designing beautiful interfaces, or scaling global reach via marketing, our departments have you covered.
+                </p>
+
+                <h3 class="mt-4 highlight text-left" style="text-align:left; margin-bottom: 1rem;">💻 Software Department</h3>
+                <div class="grid cards-container mb-4">
+                    <div class="glass-card"><div class="card-icon">🌐</div><h3>Frontend Dev</h3><p>React, Vue, and modern Web UX.</p><button class="cta-button secondary mt-4 block" onclick="window.location.href='login.html'">Apply as Mentee</button></div>
+                    <div class="glass-card"><div class="card-icon">⚙️</div><h3>Backend Dev</h3><p>Node.js, Databases, and APIs.</p><button class="cta-button secondary mt-4 block" onclick="window.location.href='login.html'">Apply as Mentee</button></div>
+                    <div class="glass-card"><div class="card-icon">🤖</div><h3>Data Science</h3><p>AI, ML, and big data analysis.</p><button class="cta-button secondary mt-4 block" onclick="window.location.href='login.html'">Apply as Mentee</button></div>
+                    <div class="glass-card"><div class="card-icon">🛡️</div><h3>Cyber Security</h3><p>Ethical hacking and systems protection.</p><button class="cta-button secondary mt-4 block" onclick="window.location.href='login.html'">Apply as Mentee</button></div>
+                </div>
+
+                <h3 class="mt-4 highlight text-left" style="text-align:left; margin-bottom: 1rem;">🎨 UI/UX Design</h3>
+                <div class="grid cards-container mb-4">
+                    <div class="glass-card"><div class="card-icon">🔍</div><h3>User Research</h3><p>Understanding user needs and behaviors.</p><button class="cta-button secondary mt-4 block" onclick="window.location.href='login.html'">Apply as Mentee</button></div>
+                    <div class="glass-card"><div class="card-icon">🎨</div><h3>Visual Design</h3><p>Color theory, typography, and layout.</p><button class="cta-button secondary mt-4 block" onclick="window.location.href='login.html'">Apply as Mentee</button></div>
+                    <div class="glass-card"><div class="card-icon">✨</div><h3>Interaction</h3><p>Prototyping and micro-animations.</p><button class="cta-button secondary mt-4 block" onclick="window.location.href='login.html'">Apply as Mentee</button></div>
+                </div>
+
+                <h3 class="mt-4 highlight text-left" style="text-align:left; margin-bottom: 1rem;">📈 Marketing</h3>
+                <div class="grid cards-container mb-4">
+                    <div class="glass-card"><div class="card-icon">🚀</div><h3>SEO Optimization</h3><p>Master search engine rankings.</p><button class="cta-button secondary mt-4 block" onclick="window.location.href='login.html'">Apply as Mentee</button></div>
+                    <div class="glass-card"><div class="card-icon">📱</div><h3>Social Media</h3><p>Community growth and engagement.</p><button class="cta-button secondary mt-4 block" onclick="window.location.href='login.html'">Apply as Mentee</button></div>
+                    <div class="glass-card"><div class="card-icon">💵</div><h3>Paid Ads</h3><p>PPC, Facebook Ads, and ROI optimization.</p><button class="cta-button secondary mt-4 block" onclick="window.location.href='login.html'">Apply as Mentee</button></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SeedBot Chat Widget -->
+    <div id="seedbot-widget">
+        <button id="seedbot-toggle" onclick="toggleSeedbot()">🌱</button>
+        <div id="seedbot-chat" class="hidden glass-form">
+            <div class="chat-header flex-between mb-4">
+                <h3>SeedBot</h3>
+                <button class="close-btn" onclick="toggleSeedbot()">&times;</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot"><p>Hi! I'm SeedBot. How can I help you grow today?</p></div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleChatPress(event)" />
+                <button class="send-btn" onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>    
+    <script type="module" src="app.js"></script>
+</body>
+</html>

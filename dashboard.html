@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SkillSeed</title>
+    <meta name="description" content="Your SkillSeed progress dashboard. Track your growth and earn XP.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Navigation -->
+        <nav id="navbar">
+            <div class="logo">
+                 <img src="logo.jpg" alt="SkillSeed Logo" onerror="this.src='https://via.placeholder.com/40x40?text=S'" />
+                 <span><a href="index.html" style="color:inherit;text-decoration:none;">SkillSeed</a></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-item" id="nav-home">Home</a></li>
+                <li><a href="department.html" class="nav-item" id="nav-dept">Departments</a></li>
+                <li><a href="contact.html" class="nav-item" id="nav-contact">Contact</a></li>
+                <li><a href="dashboard.html" class="nav-item active" id="nav-auth-btn">Dashboard</a></li>
+            </ul>
+        </nav>
+
+        <section id="dashboard" class="page-section active">
+            <div class="container">
+                <div class="dashboard-header flex-between mb-4">
+                    <h2 class="section-title">Your Growth Dashboard</h2>
+                    <button class="cta-button primary outline" onclick="logout()">Logout</button>
+                </div>
+                
+                <div class="grid dash-grid">
+                    <div class="glass-card user-stats">
+                        <h3>Progress Overview</h3>
+                        <p class="mt-4">Welcome back, <span id="user-display-email" class="highlight">User</span>!</p>
+                        <p>Points Earned: <strong id="user-points" class="highlight">0</strong> XP</p>
+                        <p>Status: <strong id="user-rank">Seedling</strong></p>
+                        <button class="cta-button primary mt-4 block" onclick="earnPoints()">📖 Simulate Learning Session (+50 XP)</button>
+                        <button class="cta-button secondary mt-4 block" onclick="resetPoints()">Reset Points</button>
+                    </div>
+                    
+                    <div class="glass-card plant-container text-center">
+                        <h3>Your Mentorship Plant</h3>
+                        <div class="plant-visual" id="plant-visual">
+                            <!-- Visual stage dynamically added here -->
+                        </div>
+                        <p id="plant-message" class="mt-4">Keep learning to grow your plant!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SeedBot Chat Widget -->
+    <div id="seedbot-widget">
+        <button id="seedbot-toggle" onclick="toggleSeedbot()">🌱</button>
+        <div id="seedbot-chat" class="hidden glass-form">
+            <div class="chat-header flex-between mb-4">
+                <h3>SeedBot</h3>
+                <button class="close-btn" onclick="toggleSeedbot()">&times;</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot"><p>Hi! I'm SeedBot. How can I help you grow today?</p></div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleChatPress(event)" />
+                <button class="send-btn" onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>    
+    <script type="module" src="app.js"></script>
+</body>
+</html>
